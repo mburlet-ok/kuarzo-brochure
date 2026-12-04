@@ -74,6 +74,21 @@ body {
 .nav-back:hover { color: var(--text); }
 
 /* HERO */
+/* REEL */
+.reel { padding: 96px 40px 20px; max-width: 1200px; margin: 0 auto; }
+.reel-wrap { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); background: #000; box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+.reel-wrap video { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+.reel-sound { position: absolute; right: 16px; top: 16px; padding: 9px 16px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.25); background: rgba(8,8,13,0.7); color: #fff; font: 600 0.75rem 'Inter', sans-serif; letter-spacing: 1px; cursor: pointer; backdrop-filter: blur(8px); }
+.reel-sound:hover { background: rgba(8,8,13,0.9); }
+/* EVENTOS */
+:root { --evento: #ffb300; }
+.section-tag.evento { background: rgba(255,179,0,0.15); color: var(--evento); }
+.prog-card.evento::before { background: linear-gradient(90deg, #ffb300, #ff6d00); }
+.prog-card.evento .prog-channel { color: var(--evento); }
+.evento-points { list-style: none; margin-top: 14px; display: grid; gap: 8px; }
+.evento-points li { font-size: 0.8rem; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
+.evento-points li::before { content: ''; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--evento); }
+@media (max-width: 768px) { .reel { padding: 80px 16px 10px; } .reel-sound { top: 10px; right: 10px; padding: 6px 12px; font-size: 0.65rem; } }
 .hero {
   min-height: 100vh;
   display: flex; flex-direction: column; justify-content: center; align-items: center;
@@ -385,9 +400,18 @@ body {
     <a href="#kzo">KZO</a>
     <a href="#mixtv">Mix TV</a>
     <a href="#radio">Radio</a>
+    <a href="#eventos">Eventos</a>
     
   </div>
 </nav>
+
+<!-- REEL -->
+<section class="reel" id="reel">
+  <div class="reel-wrap">
+    <video id="reelVideo" src="videos/reel-kuarzo.mp4" poster="videos/thumbs/reel-kuarzo.jpg" autoplay muted loop playsinline controls preload="auto"></video>
+    <button class="reel-sound" id="reelSound" onclick="toggleReelSound()">🔊 ACTIVAR SONIDO</button>
+  </div>
+</section>
 
 <!-- HERO -->
 <section class="hero">
@@ -1101,6 +1125,51 @@ body {
   </div>
 </section>
 
+<!-- EVENTOS -->
+<section class="section" id="eventos">
+  <div class="section-header reveal">
+    <div class="section-tag evento">Eventos</div>
+    <h2 class="section-title">Eventos</h2>
+    <p class="section-sub">Experiencias en vivo de gran escala para que tu marca sea parte de momentos únicos.</p>
+  </div>
+  <div class="programs-grid">
+    <div class="prog-card evento reveal reveal-delay-1">
+      <img class="prog-img" src="img/eventos/ricky-martin.jpg" alt="Ricky Martin en vivo en el Obelisco">
+      <div class="prog-body">
+        <div class="prog-channel">Concierto — Transmisión mundial</div>
+        <div class="prog-name">Ricky Martin en vivo en el Obelisco</div>
+        <div class="prog-host">Av. 9 de Julio, Buenos Aires</div>
+        <div class="prog-schedule">13 de Febrero 2027</div>
+        <div class="prog-divider"></div>
+        <div class="prog-desc">Un concierto icónico frente a un millón de personas en la Av. 9 de Julio, transmitido en vivo y en directo a todo el mundo.</div>
+        <ul class="evento-points">
+          <li>Campaña 360: circuitos CPM en CABA y Zona Norte, 300 séxtuples, 4.000 segundos en radios y campaña digital con Google.</li>
+          <li>Activaciones en lugares icónicos: Floralis, Obelisco, Caminito, Planetario, Edificio del Plata y pantallas LED de 9 de Julio.</li>
+          <li>Hospitality premium: accesos Golden Rings VIP frente al escenario y palcos privados en el Edificio del Plata.</li>
+          <li>Partnership con uso del naming del artista, imagen oficial del evento y derechos globales para campañas.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="prog-card evento reveal reveal-delay-2">
+      <img class="prog-img" src="img/eventos/mafalda.jpg" alt="Mafalda Inmersiva">
+      <div class="prog-body">
+        <div class="prog-channel">Experiencia inmersiva</div>
+        <div class="prog-name">Mafalda Inmersiva</div>
+        <div class="prog-host">Licencia exclusiva global de los herederos de Quino</div>
+        <div class="prog-schedule">Instalación itinerante — 1.800 m²</div>
+        <div class="prog-divider"></div>
+        <div class="prog-desc">Un recorrido de 50/60 minutos por salas conectadas que introducen al público en el mundo de Mafalda: su barrio, su casa, sus amigos y su mensaje.</div>
+        <ul class="evento-points">
+          <li>Mapping, realidad aumentada, realidad virtual, proyecciones interactivas y juegos.</li>
+          <li>Para todo público: nostalgia para adultos, mensaje para jóvenes y juego para chicos.</li>
+          <li>Un ícono traducido a más de 20 idiomas, en pleno relanzamiento con Penguin Random House y la serie animada de Netflix.</li>
+          <li>Crew con experiencia en Mundo Pixar, Disney Imagineering, Juego de Tronos y Surreal 360 de Dalí.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- NUESTROS MEDIOS -->
 <section class="section" style="text-align:center">
   <div class="section-header reveal" style="text-align:center">
@@ -1194,6 +1263,10 @@ body {
 </div><!-- /mainContent -->
 
 <script>
+// REEL SOUND
+function toggleReelSound(){const v=document.getElementById('reelVideo');const b=document.getElementById('reelSound');v.muted=!v.muted;if(!v.muted){v.play()}b.textContent=v.muted?'🔊 ACTIVAR SONIDO':'🔇 SILENCIAR'}
+document.addEventListener('DOMContentLoaded',()=>{const v=document.getElementById('reelVideo');v.addEventListener('volumechange',()=>{document.getElementById('reelSound').textContent=v.muted?'🔊 ACTIVAR SONIDO':'🔇 SILENCIAR'})});
+
 // VIDEO MODAL
 function openVideo(src) {
   let modal = document.getElementById('videoModal');
